@@ -132,7 +132,9 @@ function App() {
       <AppContainer>
         {/* Navigation tabs */}
         <Navigation>
-          <Logo onClick={handleCloseModal}>Santiago Fernández López</Logo>
+          <Logo style={{ pointerEvents: "none" }}>
+            Santiago Fernández López
+          </Logo>
           <NavLinks>
             <NavButton onClick={() => handleSectionClick("about")}>
               About
