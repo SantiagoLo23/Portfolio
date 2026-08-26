@@ -1,5 +1,8 @@
 import styled from "styled-components";
 import { aboutData } from "../data/portfolio";
+import { hobbiesData } from "../data/portfolio";
+import { useState } from "react";
+import Modal from "./Modal";
 
 const Container = styled.div`
   color: #1f2937;
@@ -81,58 +84,6 @@ const CardContent = styled.div`
   line-height: 1.6;
 `;
 
-const List = styled.ul`
-  list-style: none;
-  padding: 0;
-`;
-
-const ListItem = styled.li`
-  padding: 8px 0;
-  color: #4b5563;
-  font-size: 15px;
-
-  &:before {
-    content: "•";
-    color: #374151;
-    font-weight: bold;
-    display: inline-block;
-    width: 1em;
-    margin-left: -1em;
-    padding-right: 0.5em;
-  }
-`;
-
-const SkillsGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-  gap: 12px;
-`;
-
-const SkillTag = styled.span`
-  background: #3b82f6;
-  color: white;
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 14px;
-  font-weight: 600;
-  text-align: center;
-  transition: transform 0.2s;
-
-  &:hover {
-    transform: translateY(-2px);
-  }
-`;
-
-const Badge = styled.span`
-  background: #10b981;
-  color: white;
-  padding: 4px 12px;
-  border-radius: 12px;
-  font-size: 12px;
-  font-weight: 600;
-  margin-left: 8px;
-`;
-
 const ProfileSection = styled.div`
   display: flex;
   align-items: center;
@@ -151,7 +102,39 @@ const ProfileImage = styled.img`
   border: 4px solid #3b82f6;
 `;
 
+const HobbyIntro = styled.p`
+  font-size: 15px;
+  color: #4b5563;
+  line-height: 1.7;
+  margin-bottom: 16px;
+`;
+
+const HobbyStrip = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+`;
+
+const HobbyPill = styled.span`
+  background: #ecfeff;
+  color: #0e7490;
+  border: 1px solid #a5f3fc;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(14, 116, 144, 0.2);
+  }
+`;
+
 function About() {
+  const [selectedHobby, setSelectedHobby] = useState(null);
   return (
     <Container>
       <Header>About Me</Header>
@@ -180,129 +163,12 @@ function About() {
               </CardSubtitle>
               <CardContent>
                 <strong>GPA:</strong> {edu.gpa}
+                <br />
+                <strong>Focus:</strong> {edu.focus}
               </CardContent>
             </Card>
           ))}
         </Grid>
-      </Section>
-
-      <Section>
-        <SectionTitle>Professional Experience</SectionTitle>
-        {aboutData.experience.map((exp, index) => (
-          <Card key={index} $color="#10b981" style={{ marginBottom: "24px" }}>
-            <CardTitle>
-              {exp.position}
-              <Badge>Recent</Badge>
-            </CardTitle>
-            <CardSubtitle>
-              {exp.company} • {exp.location}
-              <br />
-              {exp.period}
-            </CardSubtitle>
-            <CardContent>
-              <strong>Key Responsibilities:</strong>
-              <List>
-                {exp.responsibilities.slice(0, 6).map((resp, i) => (
-                  <ListItem key={i}>{resp}</ListItem>
-                ))}
-              </List>
-              <strong style={{ marginTop: "12px", display: "block" }}>
-                Achievements:
-              </strong>
-              <List>
-                {exp.achievements.map((ach, i) => (
-                  <ListItem key={i}>{ach}</ListItem>
-                ))}
-              </List>
-            </CardContent>
-          </Card>
-        ))}
-      </Section>
-
-      <Section>
-        <SectionTitle>Technical Skills</SectionTitle>
-        <div style={{ marginBottom: "24px" }}>
-          <h4
-            style={{
-              fontSize: "16px",
-              fontWeight: "600",
-              marginBottom: "12px",
-              color: "#1f2937",
-            }}
-          >
-            Programming Languages
-          </h4>
-          <SkillsGrid>
-            {aboutData.skills.programming.map((skill, index) => (
-              <SkillTag key={index}>{skill}</SkillTag>
-            ))}
-          </SkillsGrid>
-        </div>
-
-        <div style={{ marginBottom: "24px" }}>
-          <h4
-            style={{
-              fontSize: "16px",
-              fontWeight: "600",
-              marginBottom: "12px",
-              color: "#1f2937",
-            }}
-          >
-            Frameworks & Tools
-          </h4>
-          <SkillsGrid>
-            {[...aboutData.skills.frameworks, ...aboutData.skills.tools].map(
-              (skill, index) => (
-                <SkillTag key={index} style={{ background: "#10b981" }}>
-                  {skill}
-                </SkillTag>
-              )
-            )}
-          </SkillsGrid>
-        </div>
-
-        <div style={{ marginBottom: "24px" }}>
-          <h4
-            style={{
-              fontSize: "16px",
-              fontWeight: "600",
-              marginBottom: "12px",
-              color: "#1f2937",
-            }}
-          >
-            Engineering Tools
-          </h4>
-          <SkillsGrid>
-            {[
-              ...aboutData.skills.embedded,
-              ...aboutData.skills.engineering,
-            ].map((skill, index) => (
-              <SkillTag key={index} style={{ background: "#f59e0b" }}>
-                {skill}
-              </SkillTag>
-            ))}
-          </SkillsGrid>
-        </div>
-
-        <div style={{ marginBottom: "24px" }}>
-          <h4
-            style={{
-              fontSize: "16px",
-              fontWeight: "600",
-              marginBottom: "12px",
-              color: "#1f2937",
-            }}
-          >
-            Others
-          </h4>
-          <SkillsGrid>
-            {[...aboutData.skills.other].map((skill, index) => (
-              <SkillTag key={index} style={{ background: "#f50b0bff" }}>
-                {skill}
-              </SkillTag>
-            ))}
-          </SkillsGrid>
-        </div>
       </Section>
 
       <Section>
@@ -318,9 +184,9 @@ function About() {
       </Section>
 
       <Section>
-        <SectionTitle>Achievements & Certifications</SectionTitle>
+        <SectionTitle>Leadership & Activities</SectionTitle>
         <Grid>
-          {aboutData.achievements.map((achievement, index) => (
+          {aboutData.leadership.map((achievement, index) => (
             <Card key={index} $color="#8b5cf6">
               <CardTitle>{achievement.title}</CardTitle>
               <CardSubtitle>
@@ -333,18 +199,97 @@ function About() {
       </Section>
 
       <Section>
-        <SectionTitle>References</SectionTitle>
-        <Grid>
-          {aboutData.References.map((ref, index) => (
-            <Card key={index} $color="#3bf0f6ff">
-              <CardTitle>{ref.name}</CardTitle>
-              <CardSubtitle>{ref.position}</CardSubtitle>
-              <CardContent>{ref.number}</CardContent>
-              <CardContent>{ref.email}</CardContent>
-            </Card>
+        <SectionTitle>Beyond Engineering</SectionTitle>
+        <HobbyIntro>
+          Beyond coding and engineering, I like keeping my hands and mind busy —
+          tinkering with electronics, experimenting with AI and computer vision
+          side projects, playing guitar, and gaming.
+        </HobbyIntro>
+        <HobbyStrip>
+          {hobbiesData.map((hobby, index) => (
+            <HobbyPill
+              key={index}
+              onClick={() => setSelectedHobby(hobby)}
+              style={{ cursor: "pointer" }}
+            >
+              {hobby.title}
+            </HobbyPill>
           ))}
-        </Grid>
+        </HobbyStrip>
       </Section>
+      <Modal isOpen={!!selectedHobby} onClose={() => setSelectedHobby(null)}>
+        {selectedHobby && (
+          <div>
+            <h2 style={{ marginBottom: "16px" }}>{selectedHobby.title}</h2>
+
+            {selectedHobby.description && (
+              <p
+                style={{
+                  color: "#4b5563",
+                  lineHeight: 1.7,
+                  marginBottom: "20px",
+                }}
+              >
+                {selectedHobby.description}
+              </p>
+            )}
+
+            {selectedHobby.images && selectedHobby.images.length > 0 && (
+              <div
+                style={{
+                  display: "grid",
+                  gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
+                  gap: "12px",
+                  marginBottom: "20px",
+                }}
+              >
+                {selectedHobby.images.map((img, i) => (
+                  <img
+                    key={i}
+                    src={img}
+                    alt={`${selectedHobby.title} ${i + 1}`}
+                    style={{ width: "100%", borderRadius: "8px" }}
+                  />
+                ))}
+              </div>
+            )}
+
+            {selectedHobby.video && (
+              <video
+                src={selectedHobby.video}
+                controls
+                style={{
+                  width: "100%",
+                  borderRadius: "8px",
+                  marginBottom: "20px",
+                }}
+              />
+            )}
+
+            {selectedHobby.list && selectedHobby.list.length > 0 && (
+              <ul
+                style={{
+                  paddingLeft: "20px",
+                  color: "#4b5563",
+                  lineHeight: 1.8,
+                }}
+              >
+                {selectedHobby.list.map((item, i) => (
+                  <li key={i}>{item}</li>
+                ))}
+              </ul>
+            )}
+
+            {!selectedHobby.images &&
+              !selectedHobby.video &&
+              !selectedHobby.list && (
+                <p style={{ color: "#9ca3af", fontStyle: "italic" }}>
+                  More coming soon.
+                </p>
+              )}
+          </div>
+        )}
+      </Modal>
     </Container>
   );
 }
