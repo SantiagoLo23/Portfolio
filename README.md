@@ -1,16 +1,60 @@
-# React + Vite
+# Santiago Fernández López — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An interactive 3D portfolio built with React, Three.js, and styled-components. Instead of a scrolling page, visitors explore a small 3D scene with four buildings — About, Skills, Work Experience, and Contact — clicking each one to open that section.
 
-Currently, two official plugins are available:
+**Live site:** [https://portfoliosfl.netlify.app](https://portfoliosfl.netlify.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+![Portfolio preview](docs/preview.gif)
 
-## React Compiler
+## Overview
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **About** — background, education, languages, and a bit about me outside of engineering
+- **Skills** — technical skills grouped by category, plus courses and certifications
+- **Work Experience** — professional experience and engineering projects in robotics, embedded systems, computer vision, and industrial automation
+- **Contact** — email, phone, GitHub, resume download, and a working contact form
 
-## Expanding the ESLint configuration
+## Tech stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **React** + **Vite**
+- **Three.js** via `@react-three/fiber` and `@react-three/drei` — the interactive 3D scene
+- **styled-components** — all styling
+- **Formspree** — contact form submissions
+
+## Running locally
+
+```bash
+npm install
+npm run dev
+```
+
+Then open the local URL Vite prints in the terminal.
+
+To build for production:
+
+```bash
+npm run build
+```
+
+## Project structure
+
+src/
+
+components/ # About, Skills, Projects, Contact, Scene3D, Modal
+
+data/ # portfolio.js — all content (bio, skills, projects, etc.)
+
+App.jsx # navigation state and section routing
+
+public/
+
+models/ # 3D scene (.glb)
+
+images/ # profile photo and assets
+
+## Important Info
+
+All personal content — bio, skills, projects, work experience, certifications — lives in `src/data/portfolio.js`, so the site can be updated without touching component code.
+
+## Deployment
+
+Deployed on Netlify, auto-building from the `main` branch.
