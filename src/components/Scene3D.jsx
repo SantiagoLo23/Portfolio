@@ -71,7 +71,7 @@ const FloatingLabel = styled.div`
   animation: ${fadeIn} 0.6s ease forwards;
 `;
 
-const DEBUG_MODE = false;
+const DEBUG_MODE = false; // Set to true to visualize the clickable regions and debug information
 
 const staticRegions = [
   {
@@ -91,9 +91,9 @@ const staticRegions = [
     },
   },
   {
-    name: "Hobbies",
-    section: "hobbies",
-    color: "#f59e0b",
+    name: "Skills",
+    section: "skills",
+    color: "#8b5cf6",
     labelPosition: [3, 23, 10],
     check: (point) => {
       return (
@@ -123,7 +123,7 @@ const staticRegions = [
     },
   },
   {
-    name: "Projects",
+    name: "Work Experience",
     section: "projects",
     color: "#10b981",
     labelPosition: [-30, -15, -25],
@@ -170,7 +170,7 @@ function StaticRegionLabel({
   return (
     <Html position={position} center zIndexRange={[0, 0]}>
       <FloatingLabel $color={color} $isHovered={isHovered}>
-        {label === "Train Track" ? "🚂" : "📍"} {label}
+        📍 {label}
       </FloatingLabel>
     </Html>
   );

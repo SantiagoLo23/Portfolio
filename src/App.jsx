@@ -3,8 +3,8 @@ import styled, { createGlobalStyle } from "styled-components";
 import Scene3D from "./components/Scene3D";
 import Modal from "./components/Modal";
 import About from "./components/About";
+import Skills from "./components/Skills";
 import Projects from "./components/Projects";
-import Hobbies from "./components/Hobbies";
 import Contact from "./components/Contact";
 
 const GlobalStyle = createGlobalStyle`
@@ -64,7 +64,7 @@ const Logo = styled.h1`
   }
 
   @media (max-width: 768px) {
-    font-size: 18px;
+    font-size: 16px;
   }
 `;
 
@@ -73,7 +73,7 @@ const NavLinks = styled.div`
   gap: 24px;
 
   @media (max-width: 768px) {
-    gap: 12px;
+    display: none;
   }
 `;
 
@@ -93,18 +93,91 @@ const NavButton = styled.button`
     background: rgba(59, 130, 246, 0.1);
     color: #3b82f6;
   }
+`;
+
+const HamburgerButton = styled.button`
+  display: none;
+  background: transparent;
+  border: none;
+  color: white;
+  cursor: pointer;
+  padding: 8px;
+  flex-direction: column;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
 
   @media (max-width: 768px) {
-    padding: 6px 12px;
-    font-size: 12px;
+    display: flex;
+  }
+`;
+
+const HamburgerLine = styled.span`
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+
+  ${(props) =>
+    props.$isOpen &&
+    props.$position === "top" &&
+    `transform: translateY(7px) rotate(45deg);`}
+
+  ${(props) => props.$isOpen && props.$position === "middle" && `opacity: 0;`}
+
+  ${(props) =>
+    props.$isOpen &&
+    props.$position === "bottom" &&
+    `transform: translateY(-7px) rotate(-45deg);`}
+`;
+
+const MobileMenu = styled.div`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: ${(props) => (props.$isOpen ? "flex" : "none")};
+    flex-direction: column;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    background: rgba(15, 23, 42, 0.97);
+    backdrop-filter: blur(10px);
+    padding: 12px 16px 20px;
+    gap: 8px;
+    z-index: 99;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+  }
+`;
+
+const MobileNavButton = styled.button`
+  background: transparent;
+  border: 2px solid transparent;
+  color: white;
+  padding: 14px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: #3b82f6;
+    background: rgba(59, 130, 246, 0.1);
+    color: #3b82f6;
   }
 `;
 
 function App() {
   const [currentSection, setCurrentSection] = useState(null);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const handleSectionClick = (section) => {
     setCurrentSection(section);
+    setIsMenuOpen(false);
   };
 
   const handleCloseModal = () => {
@@ -115,16 +188,23 @@ function App() {
     switch (currentSection) {
       case "about":
         return <About />;
+      case "skills":
+        return <Skills />;
       case "projects":
         return <Projects />;
-      case "hobbies":
-        return <Hobbies />;
       case "contact":
         return <Contact />;
       default:
         return null;
     }
   };
+
+  const navItems = [
+    { key: "about", label: "About Me" },
+    { key: "skills", label: "Skills" },
+    { key: "projects", label: "Work Experience" },
+    { key: "contact", label: "Contact Me" },
+  ];
 
   return (
     <>
@@ -135,21 +215,39 @@ function App() {
           <Logo style={{ pointerEvents: "none" }}>
             Santiago Fernández López
           </Logo>
+
           <NavLinks>
-            <NavButton onClick={() => handleSectionClick("about")}>
-              About
-            </NavButton>
-            <NavButton onClick={() => handleSectionClick("projects")}>
-              Projects
-            </NavButton>
-            <NavButton onClick={() => handleSectionClick("hobbies")}>
-              Hobbies
-            </NavButton>
-            <NavButton onClick={() => handleSectionClick("contact")}>
-              Contact
-            </NavButton>
+            {navItems.map((item) => (
+              <NavButton
+                key={item.key}
+                onClick={() => handleSectionClick(item.key)}
+              >
+                {item.label}
+              </NavButton>
+            ))}
           </NavLinks>
+
+          <HamburgerButton
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={isMenuOpen}
+          >
+            <HamburgerLine $isOpen={isMenuOpen} $position="top" />
+            <HamburgerLine $isOpen={isMenuOpen} $position="middle" />
+            <HamburgerLine $isOpen={isMenuOpen} $position="bottom" />
+          </HamburgerButton>
         </Navigation>
+
+        <MobileMenu $isOpen={isMenuOpen}>
+          {navItems.map((item) => (
+            <MobileNavButton
+              key={item.key}
+              onClick={() => handleSectionClick(item.key)}
+            >
+              {item.label}
+            </MobileNavButton>
+          ))}
+        </MobileMenu>
 
         {/* 3D Scene */}
         <Scene3D
