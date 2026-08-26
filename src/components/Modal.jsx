@@ -1,5 +1,6 @@
 import styled from "styled-components";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 
 const ModalOverlay = styled.div`
   position: fixed;
@@ -84,20 +85,35 @@ const CloseButton = styled.button`
   }
 `;
 
+let modalStack = [];
+
 function Modal({ isOpen, onClose, children }) {
   const [isVisible, setIsVisible] = useState(false);
+  const idRef = useRef(null);
+  if (idRef.current === null) {
+    idRef.current = Symbol("modal");
+  }
 
   useEffect(() => {
     if (isOpen) {
+      if (!modalStack.includes(idRef.current)) {
+        modalStack.push(idRef.current);
+      }
       setTimeout(() => setIsVisible(true), 10);
       document.body.style.overflow = "hidden";
     } else {
+      modalStack = modalStack.filter((id) => id !== idRef.current);
       setIsVisible(false);
-      document.body.style.overflow = "unset";
+      if (modalStack.length === 0) {
+        document.body.style.overflow = "unset";
+      }
     }
 
     return () => {
-      document.body.style.overflow = "unset";
+      modalStack = modalStack.filter((id) => id !== idRef.current);
+      if (modalStack.length === 0) {
+        document.body.style.overflow = "unset";
+      }
     };
   }, [isOpen]);
 
@@ -109,9 +125,11 @@ function Modal({ isOpen, onClose, children }) {
 
   useEffect(() => {
     const handleEscape = (e) => {
-      //Esc key
       if (e.key === "Escape" && isOpen) {
-        onClose();
+        const topId = modalStack[modalStack.length - 1];
+        if (topId === idRef.current) {
+          onClose();
+        }
       }
     };
 
@@ -121,7 +139,7 @@ function Modal({ isOpen, onClose, children }) {
 
   if (!isOpen) return null;
 
-  return (
+  return createPortal(
     <ModalOverlay $isVisible={isVisible} onClick={handleOverlayClick}>
       <ModalContent $isVisible={isVisible}>
         <CloseButton onClick={onClose} aria-label="Close modal">
@@ -129,7 +147,8 @@ function Modal({ isOpen, onClose, children }) {
         </CloseButton>
         {children}
       </ModalContent>
-    </ModalOverlay>
+    </ModalOverlay>,
+    document.body,
   );
 }
 
