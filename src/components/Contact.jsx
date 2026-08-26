@@ -189,16 +189,22 @@ function Contact() {
   });
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setIsSubmitting(true);
 
     try {
       const response = await fetch("https://formspree.io/f/myzbzpyw", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          _subject: "New message from your portfolio site",
+        }),
       });
 
       if (response.ok) {
@@ -215,6 +221,8 @@ function Contact() {
       console.error("Error:", error);
       setError("Something went wrong. Please try again later.");
       setTimeout(() => setError(""), 3000);
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -229,29 +237,20 @@ function Contact() {
     <Container>
       <Title>Contact Me</Title>
       <Subtitle>
-        Feel free to reach out for collaborations, opportunities, or just to say
-        hi!
+        Feel free to reach out to me via email, phone, or through the contact
+        form below. I look forward to connecting with you!
       </Subtitle>
 
       <ContactGrid>
         <ContactInfo>
-          <ContactCard
-            href={`mailto:${aboutData.email}`}
-            as="mailto"
-            style={{ pointerEvents: "none" }}
-          >
+          <ContactCard href={`mailto:${aboutData.email}`}>
             <IconCircle $color="#ef4444">📧</IconCircle>
             <ContactDetails>
               <ContactLabel>Email</ContactLabel>
               <ContactValue>{aboutData.email}</ContactValue>
             </ContactDetails>
           </ContactCard>
-
-          <ContactCard
-            href={`tel:${aboutData.phone}`}
-            as="tel"
-            style={{ pointerEvents: "none" }}
-          >
+          <ContactCard href={`tel:${aboutData.phone}`}>
             <IconCircle $color="#939ba8ff">📱</IconCircle>
             <ContactDetails>
               <ContactLabel>Phone</ContactLabel>
@@ -259,6 +258,7 @@ function Contact() {
             </ContactDetails>
           </ContactCard>
 
+          {/* Remove after updating the LinkedIn
           <ContactCard
             href={aboutData.linkedin}
             target="_blank"
@@ -270,6 +270,7 @@ function Contact() {
               <ContactValue>Connect with me</ContactValue>
             </ContactDetails>
           </ContactCard>
+          */}
 
           <ContactCard
             href={aboutData.github}
@@ -283,6 +284,39 @@ function Contact() {
             </ContactDetails>
           </ContactCard>
 
+          <ContactCard
+            as="button"
+            disabled={isDownloading}
+            onClick={() => {
+              if (isDownloading) return;
+              setIsDownloading(true);
+              const link = document.createElement("a");
+              link.href = "/resume.pdf";
+              link.download = "Santiago_Fernandez_Lopez_Resume.pdf";
+              document.body.appendChild(link);
+              link.click();
+              document.body.removeChild(link);
+              setTimeout(() => setIsDownloading(false), 2000);
+            }}
+            style={{
+              opacity: isDownloading ? 0.6 : 1,
+              cursor: isDownloading ? "not-allowed" : "pointer",
+              border: "2px solid #e5e7eb",
+              width: "100%",
+              font: "inherit",
+              textAlign: "left",
+              background: "#f9fafb",
+            }}
+          >
+            <IconCircle $color="#3b82f6">📄</IconCircle>
+            <ContactDetails>
+              <ContactLabel>Resume</ContactLabel>
+              <ContactValue>
+                {isDownloading ? "Downloading..." : "Download PDF"}
+              </ContactValue>
+            </ContactDetails>
+          </ContactCard>
+
           <ContactCard as="div" style={{ pointerEvents: "none" }}>
             <IconCircle $color="#10b981">📍</IconCircle>
             <ContactDetails>
@@ -293,12 +327,6 @@ function Contact() {
         </ContactInfo>
 
         <Form onSubmit={handleSubmit}>
-          <input
-            type="hidden"
-            name="_subject"
-            value="New message from your portfolio site"
-          />
-
           <FormGroup>
             <Label htmlFor="name">Name</Label>
             <Input
@@ -338,7 +366,9 @@ function Contact() {
           </FormGroup>
 
           {!submitted && !error && (
-            <SubmitButton type="submit">Send Message</SubmitButton>
+            <SubmitButton type="submit" disabled={isSubmitting}>
+              {isSubmitting ? "Sending..." : "Send Message"}
+            </SubmitButton>
           )}
         </Form>
 
